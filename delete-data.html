@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Request data deletion · Alone in the Void</title>
+  <meta name="description" content="How to request deletion of your Alone in the Void leaderboard entries and other online game data from NordEst Pixel Studio.">
+  <style>
+    * { box-sizing: border-box }
+    :root { color-scheme: dark; --gold: #ffc15b; --line: #393734; --muted: #bebdbb }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 38% 0, #241b10, transparent 34rem), #0c0c0d;
+      color: #faf8f3;
+      font: 1.03rem/1.58 "Segoe UI", system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    main { max-width: 48rem; margin: auto; padding: 0 clamp(1.05rem, 5vw, 2.5rem) 2rem }
+    header, footer, .contact, .brand, .language, .button, .identity {
+      display: flex; align-items: center;
+    }
+    header, footer { justify-content: space-between; gap: .8rem; flex-wrap: wrap }
+    header { padding: 1.5rem 0; border-bottom: 1px solid var(--line) }
+    .brand { gap: .85rem; line-height: 1.35 }
+    .brand img { width: 3rem; height: 3rem; border-radius: .72rem; background: black }
+    .identity { flex-direction: column; align-items: flex-start; gap: .18rem }
+    .identity strong { font-size: 1.12rem }
+    .identity span, footer, .language { font-size: .9rem }
+    .identity span, footer { color: var(--muted) }
+    .language { gap: .45rem; min-height: 2.75rem }
+    h1, h2 { line-height: 1.15; text-wrap: balance }
+    h1 { font-size: clamp(2rem, 6vw, 2.8rem); margin: 2.2rem 0 .85rem; letter-spacing: -.035em }
+    h2 { margin: 0 0 .7rem; font-size: 1.26rem }
+    p, ul { margin: 0 0 1rem; color: #d3d1cf }
+    ul { padding-inline-start: 1.28rem }
+    li + li { margin-top: .55rem }
+    li::marker { color: var(--gold) }
+    strong { color: #faf8f3 }
+    a { color: var(--gold); text-underline-offset: .21em; text-decoration-thickness: 1px }
+    a:hover { color: #ffe2aa }
+    a:focus-visible { outline: 3px solid white; outline-offset: 4px; border-radius: .2rem }
+    .contact {
+      flex-wrap: wrap; gap: .8rem 1.25rem;
+      padding: .3rem 0 0; margin-bottom: 1.7rem;
+    }
+    .button {
+      display: inline-flex; gap: .6rem; padding: .8rem 1.12rem;
+      background: var(--gold); color: #1c1205; border-radius: .6rem;
+      font-weight: 650; text-decoration: none; line-height: 1.5;
+    }
+    .button:hover { background: #ffcf82; color: #120d03 }
+    .address { font-size: .96rem; user-select: all; color: #eee3cb }
+    .message { border: 1px solid #484036; background: #1a1918; border-radius: 1rem; padding: clamp(1rem, 4vw, 1.45rem) }
+    .note { border-top: 1px solid var(--line); padding-top: .85rem; font-size: .94rem; margin: 0; color: #e8cca0 }
+    section + section { margin-top: 1.85rem }
+    footer { border-top: 1px solid var(--line); padding-top: 1.2rem; margin-top: 2rem }
+    svg { flex: none; width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round }
+    #ru { display: none }
+    #ru:target { display: block }
+    #ru:target ~ #en { display: none }
+    @media (max-width: 27rem) {
+      header { gap: .4rem; padding: 1.1rem 0 }
+      .brand { gap: .58rem }
+      .brand img { width: 2.45rem; height: 2.45rem }
+      .identity strong { font-size: 1rem }
+      .identity span { font-size: .8rem }
+      .language svg { display: none }
+      h1 { margin-top: 1.6rem }
+      .button { width: 100%; justify-content: center }
+      .address { margin-inline: auto }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article lang="ru" id="ru">
+      <header>
+        <div class="brand">
+          <img width="48" height="48" alt="" src="data:image/png;base64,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">
+          <div class="identity"><strong>Alone in the Void</strong><span>NordEst Pixel Studio</span></div>
+        </div>
+        <a class="language" lang="en" hreflang="en" href="#en">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+          English
+        </a>
+      </header>
+      <h1>Как удалить свои данные</h1>
+      <p>Чтобы запросить удаление своих результатов из таблицы рекордов или других онлайн-данных игры, напиши в NordEst Pixel Studio. Для этого не нужно создавать аккаунт.</p>
+      <div class="contact">
+        <a class="button" href="mailto:aloneinthevoid.dev@gmail.com?subject=Alone%20in%20the%20Void%20%E2%80%94%20%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D0%BD%D0%B0%20%D1%83%D0%B4%D0%B0%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85&amp;body=%D0%9F%D1%80%D0%BE%D1%88%D1%83%20%D1%83%D0%B4%D0%B0%D0%BB%D0%B8%D1%82%D1%8C%20%D0%BC%D0%BE%D0%B8%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%B2%20Alone%20in%20the%20Void.%0D%0A%0D%0A%D0%A7%D1%82%D0%BE%20%D1%83%D0%B4%D0%B0%D0%BB%D0%B8%D1%82%D1%8C%3A%0D%0A%D0%9D%D0%B8%D0%BA%20%D0%B2%20%D0%B8%D0%B3%D1%80%D0%B5%20(%D0%B5%D1%81%D0%BB%D0%B8%20%D0%B5%D1%81%D1%82%D1%8C)%3A%0D%0A%D0%9A%D0%B0%D1%80%D1%82%D0%B0%20%D0%B8%20%D1%80%D0%B5%D0%B6%D0%B8%D0%BC%20(%D0%B4%D0%BB%D1%8F%20%D1%80%D0%B5%D0%BA%D0%BE%D1%80%D0%B4%D0%B0)%3A%0D%0A%D0%9F%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F%20%D0%B4%D0%B0%D1%82%D0%B0%20%D0%B8%D0%B3%D1%80%D1%8B%20%D0%B8%D0%BB%D0%B8%20%D0%BD%D0%B5%D0%B4%D0%B5%D0%BB%D1%8F%20%D1%81%D0%B5%D0%B7%D0%BE%D0%BD%D0%B0%3A%0D%0A">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+          Написать разработчику
+        </a>
+        <span class="address">aloneinthevoid.dev@gmail.com</span>
+      </div>
+      <section class="message">
+        <h2>Что указать в письме</h2>
+        <ul>
+          <li>Укажи название игры <strong>Alone in the Void</strong> и напиши, какие данные хочешь удалить. Можно запросить удаление всех своих онлайн-данных игры.</li>
+          <li>Для поиска рекорда укажи ник, карту, режим и примерную дату игры. Если помнишь время прохождения или неделю сезона, добавь их. Если чего-то не помнишь, укажи то, что знаешь.</li>
+        </ul>
+        <p class="note">Не присылай пароли, коды доступа, платёжные данные, идентификаторы устройства или рекламы.</p>
+      </section>
+      <section>
+        <h2>Что произойдёт дальше</h2>
+        <p>Разработчик проверит запрос вручную. Чтобы убедиться, что запись твоя, он может задать уточняющие вопросы. Если запись не удастся найти или подтвердить, он сообщит об этом по почте.</p>
+        <p>Если принадлежность записи подтвердится, разработчик удалит запрошенные данные, которыми управляет, включая ник, результат и связанный с записью идентификатор. В ответном письме он укажет, что удалось удалить и какие данные пришлось сохранить.</p>
+        <p>Сведения о покупках, полученных наградах и защите от злоупотреблений могут храниться, пока они нужны для восстановления покупок, предотвращения мошенничества или выполнения требований закона.</p>
+        <p>Если вопрос касается данных рекламной сети или Google Play, укажи это в письме. Для удаления данных, которыми управляет сама служба, может потребоваться отдельное обращение к ней.</p>
+      </section>
+      <section>
+        <h2>Что останется на телефоне</h2>
+        <p>Запрос не стирает прогресс и сохранённые на телефоне результаты. Чтобы стереть локальные данные, можно очистить хранилище игры в настройках Android. При этом ты потеряешь локальный прогресс, а записи на сервере сохранятся.</p>
+        <p>После удаления игра может показывать старые результаты из памяти устройства. Новое прохождение на время может создать новую запись. При запуске игра также может повторно проверить еженедельные награды.</p>
+      </section>
+      <footer>
+        <a href="https://aloneinthevoiddev-source.github.io/Alone_policy/" hreflang="en">Политика конфиденциальности (EN)</a>
+        <time datetime="2026-12-30">30 декабря 2026 г.</time>
+      </footer>
+    </article>
+    <article lang="en" id="en">
+      <header>
+        <div class="brand">
+          <img width="48" height="48" alt="" src="data:image/png;base64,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">
+          <div class="identity"><strong>Alone in the Void</strong><span>NordEst Pixel Studio</span></div>
+        </div>
+        <a class="language" lang="ru" hreflang="ru" href="#ru">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+          Русский
+        </a>
+      </header>
+      <h1>Request data deletion</h1>
+      <p>Email NordEst Pixel Studio to request deletion of your leaderboard entries or other online game data. You can make a request without a game account.</p>
+      <div class="contact">
+        <a class="button" href="mailto:aloneinthevoid.dev@gmail.com?subject=Alone%20in%20the%20Void%20%E2%80%93%20data%20deletion%20request&amp;body=Please%20delete%20my%20data%20in%20Alone%20in%20the%20Void.%0D%0A%0D%0AData%20to%20delete%3A%0D%0ANickname%20(if%20any)%3A%0D%0AMap%20and%20mode%20(for%20a%20score)%3A%0D%0AApproximate%20play%20date%20or%20weekly%20season%3A%0D%0A">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+          Start an email request
+        </a>
+        <span class="address">aloneinthevoid.dev@gmail.com</span>
+      </div>
+      <section class="message">
+        <h2>What to include</h2>
+        <ul>
+          <li>Name the game, <strong>Alone in the Void</strong>, and tell us what you want deleted. You can ask us to delete all your online game data.</li>
+          <li>For a score, include your nickname, map, mode and approximate play date. Your run time or the week you played can also help us find the entry. If you don’t remember everything, share what you know.</li>
+        </ul>
+        <p class="note">Please leave out passwords, access codes, payment details, device IDs and advertising IDs.</p>
+      </section>
+      <section>
+        <h2>How we handle your request</h2>
+        <p>We review each request manually. We may ask for more information to check that the record belongs to you. If we cannot find or verify it, we’ll let you know by email.</p>
+        <p>Once verified, we’ll delete the requested data we control, including your nickname, score and the identifier attached to the entry. We’ll email you to explain what we deleted and what we had to keep.</p>
+        <p>We may keep purchase, reward claim and security records for as long as needed to restore purchases, prevent fraud or meet legal obligations.</p>
+        <p>For requests involving ad networks or Google Play, mention the service in your email. You may need to contact that service directly about data it controls.</p>
+      </section>
+      <section>
+        <h2>What stays on your phone</h2>
+        <p>Your request leaves your local progress and saved scores on the device. You can clear the game’s storage in Android settings to erase local data. This removes your local progress and leaves online entries in place.</p>
+        <p>Old scores may still appear on your device after deletion. Completing another speedrun can create a new entry. The game may also check for weekly rewards again when you open it.</p>
+      </section>
+      <footer>
+        <a href="https://aloneinthevoiddev-source.github.io/Alone_policy/" hreflang="en">Privacy policy</a>
+        <time datetime="2026-12-30">30 December 2026</time>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
