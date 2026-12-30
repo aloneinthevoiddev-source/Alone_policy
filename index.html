@@ -84,15 +84,15 @@
     <main class="wrap">
         <section class="card">
             <h1>Privacy Policy for Alone in the Void</h1>
-            <p class="meta">Effective date: April 23, 2026</p>
+            <p class="meta">Android 0.0.5 · Last updated December 30, 2026</p>
             <p>
                 This Privacy Policy explains how <code>Alone in the Void</code> collects, uses, stores,
                 and shares information when you use the game.
             </p>
 
             <h2>1. Developer Information</h2>
-            <p>Developer: <code>AloneInTheVoid_dev</code></p>
-            <p>Contact email: <code>aloneinthevoid.dev@gmail.com</code></p>
+            <p>Google Play developer <strong>NordEst Pixel Studio</strong> (Aleksei Trei)</p>
+            <p>Contact email: <a href="mailto:aloneinthevoid.dev@gmail.com">aloneinthevoid.dev@gmail.com</a></p>
 
             <h2>2. Information We Collect</h2>
             <ul>
@@ -100,7 +100,7 @@
                 <li>Device identifier such as Android ID</li>
                 <li>Gameplay progress, settings, and inventory data stored on the device</li>
                 <li>Purchase-related information provided by Google Play Billing</li>
-                <li>Advertising and consent-related information used by Google AdMob and the Google User Messaging Platform</li>
+                <li>Advertising choices and, if ads are enabled, identifiers, technical data and interactions with ads</li>
                 <li>Speedrun leaderboard data such as player name, run time, map, mode, and related anti-abuse or verification data</li>
                 <li>Security and integrity signals used to help protect the app and its backend services</li>
             </ul>
@@ -118,8 +118,8 @@
             <h2>4. Third-Party Services</h2>
             <ul>
                 <li>Google Play Billing</li>
-                <li>Google AdMob</li>
-                <li>Google User Messaging Platform (UMP)</li>
+                <li>Unity LevelPlay, Unity Ads and Ad Quality</li>
+                <li>Google AdMob and Google User Messaging Platform in earlier versions</li>
                 <li>Firebase Firestore</li>
                 <li>Firebase Functions</li>
                 <li>Firebase App Check</li>
@@ -145,14 +145,9 @@
             </p>
 
             <h2>7. Leaderboard and Online Feature Data</h2>
-            <p>If you use speedrun or leaderboard features, the app may send data such as:</p>
-            <ul>
-                <li>Player nickname</li>
-                <li>Run time</li>
-                <li>Game mode and map</li>
-                <li>Device identifier or related anti-abuse identifier</li>
-                <li>Technical or verification data needed to validate submissions</li>
-            </ul>
+            <p>When the game starts or resumes, it may send the season ID and the Android ID associated with this app and device to Firebase Cloud Functions to check whether a weekly reward is available and prevent duplicate claims. This check can run before you enter a speedrun and when you have chosen No ads. Firebase App Check uses Google Play Integrity to help verify requests.</p>
+            <p>When you finish a speedrun, the game attempts to submit your nickname, time, map, mode and Android ID to Cloud Firestore. A best-time record includes an update time and uses the Android ID as a record identifier. Players can see nicknames and results on the leaderboard. Clients with read access to a record can also receive its identifier. Avoid using your real name in your nickname.</p>
+            <p>The game caches scores on your device so it can show saved results offline. A local reset or uninstall does not remove previously submitted scores from the server. An in-game progress reset preserves purchase records used to restore entitlements.</p>
 
             <h2>8. Purchases</h2>
             <p>
@@ -164,11 +159,11 @@
             </p>
 
             <h2>9. Advertising and Consent</h2>
-            <p>
-                The app may display ads using Google AdMob. Where required, the app may ask for your consent to
-                personalized or non-personalized advertising through Google's User Messaging Platform. You may also
-                be able to review or update available privacy choices from within the app settings.
-            </p>
+            <p>Version 0.0.5 for Android uses Unity LevelPlay, Unity Ads and Ad Quality for the Settings banner and optional videos in the shop. Earlier versions may use Google AdMob and Google User Messaging Platform (UMP). A choice from an earlier version does not turn on ads in version 0.0.5.</p>
+            <p>If you allow ads, Unity and its advertising partners may access or store device identifiers, including the advertising ID, and process your IP address, approximate location, device and app details, diagnostic information and interactions with ads. They use these data to deliver and measure ads, monitor quality, prevent fraud and maintain security. Ads without personalization still involve this processing. Personalized ads may also use your interests and activity to select ads. The game asks you to confirm you are at least 18 before enabling personalization. It does not ask for your birth date.</p>
+            <p>Depending on the active services and configuration, Unity may also process SDK user identifiers, app activity and purchase events for functionality, measurement and advertising. Choosing ads without personalization does not turn off delivery, measurement or fraud prevention. Turning ads off leaves other features such as purchase restoration and leaderboard services available.</p>
+            <p>You can play without ads. In Settings, open Ad preferences to change your choice or withdraw consent at any time. The game stores the choice on this device separately from game progress. Choosing No ads stops new ad requests and removes the banner and preloaded offers. Optional items for watching a video require an available ad and a confirmed reward. Changing your choice does not delete information already processed by advertising providers.</p>
+            <p>See the <a href="https://unity.com/legal/privacy-policy">Unity Privacy Policy</a> for more information, including how to exercise your privacy rights.</p>
 
             <h2>10. Data Retention</h2>
             <ul>
@@ -185,9 +180,7 @@
 
             <h2>12. Children</h2>
             <p>
-                This app is not directed to children under 13 unless explicitly stated otherwise in the app listing
-                or store metadata. If you intend to classify the game for children or a mixed audience, this section
-                should be reviewed and updated before release.
+                The game is intended for players aged 13 and over. Personalized advertising is available only to players who confirm they are at least 18. If you cannot consent to advertising under the rules where you live, choose No ads.
             </p>
 
             <h2>13. Your Choices</h2>
@@ -197,17 +190,18 @@
                 <li>Contact us regarding privacy questions</li>
                 <li>Request deletion of applicable online data, where supported</li>
             </ul>
-            <p>To make a request, contact: <code>aloneinthevoid.dev@gmail.com</code></p>
+            <p>For an access, correction or deletion request, include the game name and, for a score, the nickname, map, mode and approximate play date so the developer can locate the record. Do not send passwords, payment details or advertising identifiers. Some records may need to be retained to verify purchases, prevent fraud or comply with legal obligations.</p>
+            <p>Send your request to <a href="mailto:aloneinthevoid.dev@gmail.com">aloneinthevoid.dev@gmail.com</a></p>
 
             <h2>14. Changes to This Privacy Policy</h2>
             <p>
-                We may update this Privacy Policy from time to time. When we do, we will update the effective date
+                We may update this Privacy Policy from time to time. When we do, we will update the date
                 at the top of this page.
             </p>
 
             <h2>15. Contact</h2>
-            <p><code>AloneInTheVoid_dev</code></p>
-            <p><code>aloneinthevoid.dev@gmail.com</code></p>
+            <p><code>Aleksei Trei</code></p>
+            <p><a href="mailto:aloneinthevoid.dev@gmail.com">aloneinthevoid.dev@gmail.com</a></p>
         </section>
     </main>
 </body>
