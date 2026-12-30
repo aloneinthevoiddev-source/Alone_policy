@@ -72,6 +72,8 @@
             font-weight: 600;
         }
 
+        a { color: var(--accent); overflow-wrap: anywhere; }
+
         code {
             color: var(--text);
             background: rgba(255, 255, 255, 0.06);
@@ -96,12 +98,12 @@
 
             <h2>2. Information We Collect</h2>
             <ul>
-                <li>Player nickname</li>
+                <li>Player nickname saved on the device</li>
                 <li>Device identifier such as Android ID</li>
                 <li>Gameplay progress, settings, and inventory data stored on the device</li>
                 <li>Purchase-related information provided by Google Play Billing</li>
                 <li>Advertising choices and, if ads are enabled, identifiers, technical data and interactions with ads</li>
-                <li>Speedrun leaderboard data such as player name, run time, map, mode, and related anti-abuse or verification data</li>
+                <li>Speedrun times, map, mode and saved results on the device, plus any online records from earlier versions</li>
                 <li>Security and integrity signals used to help protect the app and its backend services</li>
             </ul>
 
@@ -110,7 +112,7 @@
                 <li>Save and restore gameplay progress and settings</li>
                 <li>Process in-app purchases and restore owned items</li>
                 <li>Show ads and manage privacy or consent choices</li>
-                <li>Provide speedrun leaderboards and related online features</li>
+                <li>Show local speedrun records and handle earlier online records where applicable</li>
                 <li>Protect the game and backend services from abuse, fraud, or unauthorized access</li>
                 <li>Maintain, troubleshoot, and improve the game</li>
             </ul>
@@ -120,17 +122,17 @@
                 <li>Google Play Billing</li>
                 <li>Unity LevelPlay, Unity Ads and Ad Quality</li>
                 <li>Google AdMob and Google User Messaging Platform in earlier versions</li>
-                <li>Firebase Firestore</li>
-                <li>Firebase Functions</li>
-                <li>Firebase App Check</li>
-                <li>Google Play Integrity</li>
+                <li>Cloud Firestore in earlier versions</li>
+                <li>Firebase Functions in earlier versions</li>
+                <li>Firebase App Check in earlier versions</li>
+                <li>Google Play Integrity for App Check in earlier versions</li>
             </ul>
 
             <h2>5. Data Sharing</h2>
             <p>
                 We do not sell personal data. We may share limited information with service providers and
                 platform providers only as needed to process purchases, deliver ads, manage ad consent and
-                privacy choices, operate leaderboard features, secure the app and backend systems, and comply
+                privacy choices, support online leaderboard features in earlier versions, secure the app and backend systems, and comply
                 with legal obligations.
             </p>
 
@@ -144,10 +146,11 @@
                 except where platform services such as Google Play restore eligible purchases or related account-based entitlements.
             </p>
 
-            <h2>7. Leaderboard and Online Feature Data</h2>
-            <p>When the game starts or resumes, it may send the season ID and the Android ID associated with this app and device to Firebase Cloud Functions to check whether a weekly reward is available and prevent duplicate claims. This check can run before you enter a speedrun and when you have chosen No ads. Firebase App Check uses Google Play Integrity to help verify requests.</p>
-            <p>When you finish a speedrun, the game attempts to submit your nickname, time, map, mode and Android ID to Cloud Firestore. A best-time record includes an update time and uses the Android ID as a record identifier. Players can see nicknames and results on the leaderboard. Clients with read access to a record can also receive its identifier. Avoid using your real name in your nickname.</p>
-            <p>The game caches scores on your device so it can show saved results offline. A local reset or uninstall does not remove previously submitted scores from the server. An in-game progress reset preserves purchase records used to restore entitlements.</p>
+            <h2>7. Speedrun Records</h2>
+            <p>In Android version 0.0.5, the game stores your speedrun nickname, times, map and mode on this device. The speedrun feature works offline. It does not send results or your Android ID to Firebase or check for weekly rewards. Other people using the same game installation can see the saved names and times.</p>
+            <p>Each map and mode has a separate local leaderboard. An archive may show earlier results already saved on your device, including scores that older versions may have downloaded. Archived scores do not affect your new local rank. You can erase local progress and results by clearing the game's storage in Android settings. This also removes other local game data.</p>
+            <p>Earlier Android versions may attempt to send a season number and an app-specific Android ID to Firebase Cloud Functions when the game starts or resumes, even when ads are off. At the end of a speedrun, those versions may attempt to read or submit scores in Cloud Firestore using the Android ID as a record identifier. A score may include a nickname, run time, map, mode, identifier and update time. Access depends on service availability and permissions. Clearing local storage or updating does not delete records already held online.</p>
+            <p>The game may still check Android ID locally to enable developer tools on designated devices. Advertising and purchases are separate from speedruns. Sections 8 and 9 describe how those services handle data.</p>
 
             <h2>8. Purchases</h2>
             <p>
@@ -161,7 +164,7 @@
             <h2>9. Advertising and Consent</h2>
             <p>Version 0.0.5 for Android uses Unity LevelPlay, Unity Ads and Ad Quality for the Settings banner and optional videos in the shop. Earlier versions may use Google AdMob and Google User Messaging Platform (UMP). A choice from an earlier version does not turn on ads in version 0.0.5.</p>
             <p>If you allow ads, Unity and its advertising partners may access or store device identifiers, including the advertising ID, and process your IP address, approximate location, device and app details, diagnostic information and interactions with ads. They use these data to deliver and measure ads, monitor quality, prevent fraud and maintain security. Ads without personalization still involve this processing. Personalized ads may also use your interests and activity to select ads. The game asks you to confirm you are at least 18 before enabling personalization. It does not ask for your birth date.</p>
-            <p>Depending on the active services and configuration, Unity may also process SDK user identifiers, app activity and purchase events for functionality, measurement and advertising. Choosing ads without personalization does not turn off delivery, measurement or fraud prevention. Turning ads off leaves other features such as purchase restoration and leaderboard services available.</p>
+            <p>Depending on the active services and configuration, Unity may also process SDK user identifiers, app activity and purchase events for functionality, measurement and advertising. Choosing ads without personalization does not turn off delivery, measurement or fraud prevention. Turning ads off leaves other features such as purchase restoration and local speedrun records available.</p>
             <p>You can play without ads. In Settings, open Ad preferences to change your choice or withdraw consent at any time. The game stores the choice on this device separately from game progress. Choosing No ads stops new ad requests and removes the banner and preloaded offers. Optional items for watching a video require an available ad and a confirmed reward. Changing your choice does not delete information already processed by advertising providers.</p>
             <p>See the <a href="https://unity.com/legal/privacy-policy">Unity Privacy Policy</a> for more information, including how to exercise your privacy rights.</p>
 
@@ -184,13 +187,14 @@
             </p>
 
             <h2>13. Your Choices</h2>
+            <p><a href="https://aloneinthevoiddev-source.github.io/Alone_policy/delete-data.html">Request deletion of online game data</a></p>
             <ul>
                 <li>Manage advertising consent choices</li>
                 <li>Review privacy-related options within the app</li>
                 <li>Contact us regarding privacy questions</li>
                 <li>Request deletion of applicable online data, where supported</li>
             </ul>
-            <p>For an access, correction or deletion request, include the game name and, for a score, the nickname, map, mode and approximate play date so the developer can locate the record. Do not send passwords, payment details or advertising identifiers. Some records may need to be retained to verify purchases, prevent fraud or comply with legal obligations.</p>
+            <p>For an access, correction or deletion request, include the game name and, for an online score from an earlier version, the nickname, map, mode and approximate play date so the developer can locate the record. Do not send passwords, payment details or advertising identifiers. Some records may need to be retained to verify purchases, prevent fraud or comply with legal obligations.</p>
             <p>Send your request to <a href="mailto:aloneinthevoid.dev@gmail.com">aloneinthevoid.dev@gmail.com</a></p>
 
             <h2>14. Changes to This Privacy Policy</h2>
